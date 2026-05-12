@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio | Developer</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for general icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Devicon for technology logos -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+    
+    <!-- Custom Configuration for Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3b82f6', // blue-500
+                        secondary: '#8b5cf6', // violet-500
+                        darkbg: '#0f172a', // slate-900
+                        cardbg: '#1e293b', // slate-800
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-text {
+            background: linear-gradient(to right, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-darkbg text-slate-200 antialiased selection:bg-primary selection:text-white">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 top-0 transition-all duration-300 bg-darkbg/90 backdrop-blur-md border-b border-slate-800 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-white tracking-tight">M.<span class="text-primary">AQIB</span></a>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-8 items-center">
+                <a href="#home" class="hover:text-primary transition-colors font-medium">Home</a>
+                <a href="#services" class="hover:text-primary transition-colors font-medium">Services</a>
+                <a href="#skills" class="hover:text-primary transition-colors font-medium">Skills</a>
+                <a href="#projects" class="hover:text-primary transition-colors font-medium">Projects</a>
+                <a href="#contact" class="px-5 py-2 rounded-full bg-primary hover:bg-blue-600 text-white font-medium transition-all shadow-lg shadow-blue-500/30">Contact Me</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-2xl text-slate-300 hover:text-white focus:outline-none">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cardbg border-b border-slate-700 pb-4">
+            <div class="flex flex-col space-y-4 px-6 pt-2">
+                <a href="#home" class="hover:text-primary transition-colors font-medium block">Home</a>
+                <a href="#services" class="hover:text-primary transition-colors font-medium block">Services</a>
+                <a href="#skills" class="hover:text-primary transition-colors font-medium block">Skills</a>
+                <a href="#projects" class="hover:text-primary transition-colors font-medium block">Projects</a>
+                <a href="#contact" class="text-primary font-medium block">Contact Me</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-32 pb-20 md:pt-48 md:pb-32 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-12">
+            <div class="md:w-1/2 flex flex-col items-start text-left">
+                <p class="text-primary font-medium tracking-wide mb-2 uppercase text-sm">Welcome to my world</p>
+                <h1 class="text-5xl md:text-7xl font-bold text-white leading-tight mb-4">
+                    Hi, I'm a <br>
+                    <span class="gradient-text">Full-Stack Developer</span>
+                </h1>
+                <p class="text-slate-400 text-lg md:text-xl mb-8 leading-relaxed max-w-lg">
+                    I build exceptional and accessible digital experiences across web, mobile, and gaming platforms. Let's turn your ideas into reality.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#projects" class="px-8 py-3 rounded-full bg-primary hover:bg-blue-600 text-white font-semibold transition-all shadow-lg shadow-blue-500/30 flex items-center gap-2">
+                        View My Work <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="#contact" class="px-8 py-3 rounded-full border border-slate-600 hover:border-slate-400 hover:bg-slate-800 text-white font-semibold transition-all">
+                        Let's Talk
+                    </a>
+                </div>
+            </div>
+            
+            <div class="md:w-1/2 flex justify-center mt-12 md:mt-0 relative">
+                <!-- Decorative background blob -->
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 md:w-96 md:h-96 bg-primary/20 rounded-full blur-3xl -z-10"></div>
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/3 -translate-y-1/3 w-64 h-64 md:w-80 md:h-80 bg-secondary/20 rounded-full blur-3xl -z-10"></div>
+                
+                <!-- Placeholder Image (User can replace with their actual photo) -->
+                <img src="images/Muhammad Aqib Profile Image.jpeg" alt="Developer Setup" class="rounded-3xl shadow-2xl border border-slate-700 w-full max-w-md object-cover transform hover:scale-[1.02] transition-transform duration-500">
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-cardbg px-6 border-y border-slate-800">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <p class="text-primary font-medium tracking-wide mb-2 uppercase text-sm">What I Do</p>
+                <h2 class="text-3xl md:text-5xl font-bold text-white mb-6">My Services</h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1: Web Dev -->
+                <div class="bg-darkbg p-10 rounded-3xl shadow-lg border border-slate-700 hover:border-primary/50 hover:-translate-y-2 transition-all duration-300 group">
+                    <div class="w-16 h-16 bg-blue-500/10 rounded-2xl flex items-center justify-center text-primary text-3xl mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-4">Web Development</h3>
+                    <p class="text-slate-400 leading-relaxed mb-6">
+                        Building fast, responsive, and robust websites and dynamic web applications tailored to your exact business needs using cutting-edge frameworks.
+                    </p>
+                    <ul class="text-slate-500 space-y-2 text-sm font-medium">
+                        <li><i class="fa-solid fa-check text-primary mr-2"></i> Frontend & Backend</li>
+                        <li><i class="fa-solid fa-check text-primary mr-2"></i> Custom Dashboards</li>
+                        <li><i class="fa-solid fa-check text-primary mr-2"></i> E-commerce Solutions</li>
+                    </ul>
+                </div>
+
+                <!-- Service 2: App Dev -->
+                <div class="bg-darkbg p-10 rounded-3xl shadow-lg border border-slate-700 hover:border-secondary/50 hover:-translate-y-2 transition-all duration-300 group">
+                    <div class="w-16 h-16 bg-purple-500/10 rounded-2xl flex items-center justify-center text-secondary text-3xl mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-mobile-screen"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-4">App Development</h3>
+                    <p class="text-slate-400 leading-relaxed mb-6">
+                        Designing and developing high-performance, cross-platform mobile applications for both iOS and Android platforms from a single codebase.
+                    </p>
+                    <ul class="text-slate-500 space-y-2 text-sm font-medium">
+                        <li><i class="fa-solid fa-check text-secondary mr-2"></i> iOS & Android</li>
+                        <li><i class="fa-solid fa-check text-secondary mr-2"></i> UI/UX Integration</li>
+                        <li><i class="fa-solid fa-check text-secondary mr-2"></i> API Integrations</li>
+                    </ul>
+                </div>
+
+                <!-- Service 3: Game Dev -->
+                <div class="bg-darkbg p-10 rounded-3xl shadow-lg border border-slate-700 hover:border-emerald-500/50 hover:-translate-y-2 transition-all duration-300 group lg:col-span-1 md:col-span-2 lg:col-auto md:w-1/2 md:mx-auto lg:w-full">
+                    <div class="w-16 h-16 bg-emerald-500/10 rounded-2xl flex items-center justify-center text-emerald-400 text-3xl mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-gamepad"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-4">Game Development</h3>
+                    <p class="text-slate-400 leading-relaxed mb-6">
+                        Bringing imagination to life by creating engaging, interactive 2D and 3D games with smooth mechanics and optimized performance.
+                    </p>
+                    <ul class="text-slate-500 space-y-2 text-sm font-medium">
+                        <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i> 2D & 3D Mechanics</li>
+                        <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i> Asset Integration</li>
+                        <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i> Performance Tuning</li>
+                    </ul>
+                </div>
+
+                <div class="bg-darkbg p-10 rounded-3xl shadow-lg border border-slate-700 hover:border-secondary/50 hover:-translate-y-2 transition-all duration-300 group">
+                    <div class="w-16 h-16 bg-purple-500/10 rounded-2xl flex items-center justify-center text-secondary text-3xl mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+
+                    <h3 class="text-2xl font-bold text-white mb-4">Automation Solutions</h3>
+
+                    <p class="text-slate-400 leading-relaxed mb-6">
+                        Building smart automation systems to streamline workflows, reduce manual tasks, and improve business efficiency using modern tools and AI-powered solutions.
+                    </p>
+
+                    <ul class="text-slate-500 space-y-2 text-sm font-medium">
+                        <li><i class="fa-solid fa-check text-secondary mr-2"></i> Workflow Automation</li>
+                        <li><i class="fa-solid fa-check text-secondary mr-2"></i> AI & Chatbot Integration</li>
+                        <li><i class="fa-solid fa-check text-secondary mr-2"></i> API & System Connectivity</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-24 bg-darkbg px-6 relative overflow-hidden">
+        <!-- Background elements for visual flair -->
+        <div class="absolute right-0 top-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl -z-10 translate-x-1/2 -translate-y-1/2"></div>
+        
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <p class="text-primary font-medium tracking-wide mb-2 uppercase text-sm">My Expertise</p>
+                <h2 class="text-3xl md:text-5xl font-bold text-white mb-6">Technical Skills</h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full"></div>
+            </div>
+
+            <!-- Skills Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 max-w-5xl mx-auto">
+                
+                <!-- PHP -->
+                <div class="bg-cardbg rounded-2xl p-6 flex flex-col items-center justify-center border border-slate-700 hover:border-[#777BB4] hover:shadow-[0_0_20px_rgba(119,123,180,0.15)] transition-all duration-300 group cursor-default">
+                    <i class="devicon-php-plain colored text-6xl mb-4 group-hover:scale-110 transition-transform duration-300"></i>
+                    <h4 class="font-semibold text-slate-200">PHP</h4>
+                </div>
+
+                <!-- MERN Stack Container (Represented by React & Node) -->
+                <div class="bg-cardbg rounded-2xl p-6 flex flex-col items-center justify-center border border-slate-700 hover:border-[#61DAFB] hover:shadow-[0_0_20px_rgba(97,218,251,0.15)] transition-all duration-300 group cursor-default">
+                    <div class="flex gap-2 mb-4 group-hover:scale-110 transition-transform duration-300">
+                        <i class="devicon-react-original colored text-5xl"></i>
+                        <i class="devicon-nodejs-plain colored text-5xl"></i>
+                    </div>
+                    <h4 class="font-semibold text-slate-200">MERN Stack</h4>
+                </div>
+
+                <!-- Flutter -->
+                <div class="bg-cardbg rounded-2xl p-6 flex flex-col items-center justify-center border border-slate-700 hover:border-[#02569B] hover:shadow-[0_0_20px_rgba(2,86,155,0.15)] transition-all duration-300 group cursor-default">
+                    <i class="devicon-flutter-plain colored text-6xl mb-4 group-hover:scale-110 transition-transform duration-300"></i>
+                    <h4 class="font-semibold text-slate-200">Flutter</h4>
+                </div>
+
+                <!-- Django -->
+                <div class="bg-cardbg rounded-2xl p-6 flex flex-col items-center justify-center border border-slate-700 hover:border-[#092E20] hover:shadow-[0_0_20px_rgba(9,46,32,0.3)] transition-all duration-300 group cursor-default">
+                    <i class="devicon-django-plain text-[#44B78B] text-6xl mb-4 group-hover:scale-110 transition-transform duration-300"></i>
+                    <h4 class="font-semibold text-slate-200">Django</h4>
+                </div>
+
+                <!-- Other supplementary skills to fill the row -->
+                <div class="bg-cardbg rounded-2xl p-6 flex flex-col items-center justify-center border border-slate-700 hover:border-[#E34F26] hover:shadow-[0_0_20px_rgba(227,79,38,0.15)] transition-all duration-300 group cursor-default">
+                    <i class="devicon-html5-plain colored text-6xl mb-4 group-hover:scale-110 transition-transform duration-300"></i>
+                    <h4 class="font-semibold text-slate-200">Web Basics</h4>
+                </div>
+                
+                <div class="bg-cardbg rounded-2xl p-6 flex flex-col items-center justify-center border border-slate-700 hover:border-blue-400 hover:shadow-[0_0_20px_rgba(59,130,246,0.15)] transition-all duration-300 group cursor-default">
+                    <i class="devicon-tailwindcss-original colored text-6xl mb-4 group-hover:scale-110 transition-transform duration-300"></i>
+                    <h4 class="font-semibold text-slate-200">Tailwind CSS</h4>
+                </div>
+                
+                <div class="bg-cardbg rounded-2xl p-6 flex flex-col items-center justify-center border border-slate-700 hover:border-yellow-400 hover:shadow-[0_0_20px_rgba(250,204,21,0.15)] transition-all duration-300 group cursor-default">
+                    <i class="devicon-python-plain colored text-6xl mb-4 group-hover:scale-110 transition-transform duration-300"></i>
+                    <h4 class="font-semibold text-slate-200">Python</h4>
+                </div>
+
+                <div class="bg-cardbg rounded-2xl p-6 flex flex-col items-center justify-center border border-slate-700 hover:border-white hover:shadow-[0_0_20px_rgba(255,255,255,0.15)] transition-all duration-300 group cursor-default">
+                    <i class="devicon-github-original text-white text-6xl mb-4 group-hover:scale-110 transition-transform duration-300"></i>
+                    <h4 class="font-semibold text-slate-200">Git / GitHub</h4>
+                </div>
+
+                <!-- MERN details visual filler -->
+                <div class="bg-cardbg rounded-2xl p-6 flex flex-col items-center justify-center border border-slate-700 hover:border-green-500 hover:shadow-[0_0_20px_rgba(34,197,94,0.15)] transition-all duration-300 group cursor-default">
+                    <i class="devicon-mongodb-plain colored text-6xl mb-4 group-hover:scale-110 transition-transform duration-300"></i>
+                    <h4 class="font-semibold text-slate-200">MongoDB</h4>
+                </div>
+                
+                <div class="bg-cardbg rounded-2xl p-6 flex flex-col items-center justify-center border border-slate-700 hover:border-blue-600 hover:shadow-[0_0_20px_rgba(37,99,235,0.15)] transition-all duration-300 group cursor-default">
+                    <i class="devicon-mysql-plain colored text-6xl mb-4 group-hover:scale-110 transition-transform duration-300"></i>
+                    <h4 class="font-semibold text-slate-200">SQL Bases</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects / Work Section -->
+    <section id="projects" class="py-24 bg-cardbg px-6 border-y border-slate-800 relative">
+        <div class="absolute left-0 top-1/2 w-72 h-72 bg-secondary/5 rounded-full blur-3xl -z-10 -translate-x-1/2 -translate-y-1/2"></div>
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <p class="text-primary font-medium tracking-wide mb-2 uppercase text-sm">Portfolio</p>
+                <h2 class="text-3xl md:text-5xl font-bold text-white mb-6">Featured Projects</h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1: Web -->
+                <div class="bg-darkbg rounded-3xl overflow-hidden shadow-lg border border-slate-700 hover:border-primary/50 transition-all duration-300 group flex flex-col">
+                    <div class="relative overflow-hidden h-52">
+                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=600&auto=format&fit=crop" alt="Web Project" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-darkbg to-transparent opacity-80"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <span class="bg-blue-500/20 text-blue-400 text-xs font-bold px-3 py-1 rounded-full border border-blue-500/30">Web</span>
+                        </div>
+                    </div>
+                    <div class="p-8 flex flex-col flex-grow">
+                        <h3 class="text-2xl font-bold text-white mb-3">NextGen E-Commerce</h3>
+                        <p class="text-slate-400 text-sm mb-6 flex-grow">A modern full-stack e-commerce platform with a fully functional cart, secure payment gateway integrations, and a robust admin dashboard.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-cardbg border border-slate-700 text-xs font-medium text-slate-300 rounded-full">PHP</span>
+                            <span class="px-3 py-1 bg-cardbg border border-slate-700 text-xs font-medium text-slate-300 rounded-full">Tailwind</span>
+                            <span class="px-3 py-1 bg-cardbg border border-slate-700 text-xs font-medium text-slate-300 rounded-full">Stripe</span>
+                        </div>
+                        <div class="flex gap-4">
+                            <!-- <a href="#" class="text-sm font-medium text-white hover:text-primary transition-colors flex items-center gap-2"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
+                            <a href="#" class="text-sm font-medium text-slate-400 hover:text-white transition-colors flex items-center gap-2"><i class="fa-brands fa-github"></i> Source</a> -->
+                            <a href="" class="text-sm font-medium text-white hover:text-emerald-400 transition-colors flex items-center gap-2"><i class="fa-solid fa-globe"></i> Visit Site</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: App -->
+                <div class="bg-darkbg rounded-3xl overflow-hidden shadow-lg border border-slate-700 hover:border-emerald-500/50 transition-all duration-300 group flex flex-col lg:col-span-1 md:col-span-2 lg:col-auto md:w-1/2 md:mx-auto lg:w-full">
+                    <!-- App Preview -->
+                    <div class="relative overflow-hidden h-52">
+                        <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?q=80&w=600&auto=format&fit=crop" 
+                            alt="ArenaTime Mobile App" 
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+
+                        <div class="absolute inset-0 bg-gradient-to-t from-darkbg to-transparent opacity-80"></div>
+
+                        <div class="absolute bottom-4 left-4">
+                            <span class="bg-emerald-500/20 text-emerald-400 text-xs font-bold px-3 py-1 rounded-full border border-emerald-500/30">
+                                Mobile App
+                            </span>
+                        </div>
+                    </div>
+                    <!-- Content -->
+                    <div class="p-8 flex flex-col flex-grow">
+                        <h3 class="text-2xl font-bold text-white mb-3">
+                            ArenaTime Sports Booking App
+                        </h3>
+                        <p class="text-slate-400 text-sm mb-6 flex-grow">
+                            A modern Flutter-based mobile application that allows users to book sports arenas, football grounds, badminton courts, cricket pitches, and gaming zones in real time with secure payments and live availability tracking.
+                        </p>
+                        <!-- Technologies -->
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-cardbg border border-slate-700 text-xs font-medium text-slate-300 rounded-full">
+                                Flutter
+                            </span>
+
+                            <span class="px-3 py-1 bg-cardbg border border-slate-700 text-xs font-medium text-slate-300 rounded-full">
+                                Dart
+                            </span>
+
+                            <span class="px-3 py-1 bg-cardbg border border-slate-700 text-xs font-medium text-slate-300 rounded-full">
+                                Firebase
+                            </span>
+                        </div>
+                        <!-- Buttons -->
+                        <div class="flex gap-4">
+                            <a href="#"
+                            class="text-sm font-medium text-white hover:text-emerald-400 transition-colors flex items-center gap-2">
+                                <i class="fa-solid fa-mobile-screen-button"></i>
+                                View App
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3: Game -->
+                <div class="bg-darkbg rounded-3xl overflow-hidden shadow-lg border border-slate-700 hover:border-emerald-500/50 transition-all duration-300 group flex flex-col lg:col-span-1 md:col-span-2 lg:col-auto md:w-1/2 md:mx-auto lg:w-full">
+                    <div class="relative overflow-hidden h-52">
+                        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=600&auto=format&fit=crop" alt="Game Project" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-darkbg to-transparent opacity-80"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <span class="bg-emerald-500/20 text-emerald-400 text-xs font-bold px-3 py-1 rounded-full border border-emerald-500/30">Game</span>
+                        </div>
+                    </div>
+                    <div class="p-8 flex flex-col flex-grow">
+                        <h3 class="text-2xl font-bold text-white mb-3">Neon Racer 3D</h3>
+                        <p class="text-slate-400 text-sm mb-6 flex-grow">An immersive, browser-based 3D racing game featuring retro-wave aesthetics, responsive controls, and a global leaderboard.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-cardbg border border-slate-700 text-xs font-medium text-slate-300 rounded-full">Three.js</span>
+                            <span class="px-3 py-1 bg-cardbg border border-slate-700 text-xs font-medium text-slate-300 rounded-full">WebGL</span>
+                            <span class="px-3 py-1 bg-cardbg border border-slate-700 text-xs font-medium text-slate-300 rounded-full">Node.js</span>
+                        </div>
+                        <div class="flex gap-4">
+                            <a href="#" class="text-sm font-medium text-white hover:text-emerald-400 transition-colors flex items-center gap-2"><i class="fa-solid fa-gamepad"></i> Play Now</a>
+                            <a href="#" class="text-sm font-medium text-slate-400 hover:text-white transition-colors flex items-center gap-2"><i class="fa-brands fa-github"></i> Source</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- project 4 -->
+                <div class="bg-darkbg rounded-3xl overflow-hidden shadow-lg border border-slate-700 hover:border-emerald-500/50 transition-all duration-300 group flex flex-col lg:col-span-1 md:col-span-2 lg:col-auto md:w-1/2 md:mx-auto lg:w-full">
+                    <!-- Service Preview -->
+                    <div class="relative overflow-hidden h-52">
+                        <img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?q=80&w=600&auto=format&fit=crop" 
+                            alt="Painter Service Website" 
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+
+                        <div class="absolute inset-0 bg-gradient-to-t from-darkbg to-transparent opacity-80"></div>
+
+                        <div class="absolute bottom-4 left-4">
+                            <span class="bg-emerald-500/20 text-emerald-400 text-xs font-bold px-3 py-1 rounded-full border border-emerald-500/30">
+                                Services
+                            </span>
+                        </div>
+                    </div>
+                    <!-- Content -->
+                    <div class="p-8 flex flex-col flex-grow">
+                        <h3 class="text-2xl font-bold text-white mb-3">
+                            Elite Painter Painting Services
+                        </h3>
+                        <p class="text-slate-400 text-sm mb-6 flex-grow">
+                            A professional painting service website offering residential and commercial painting solutions for homes, offices, apartments, and workspaces. Features online booking, service estimates, project galleries, and customer reviews.
+                        </p>
+                        <!-- Technologies -->
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-cardbg border border-slate-700 text-xs font-medium text-slate-300 rounded-full">
+                                HTML
+                            </span>
+                            <span class="px-3 py-1 bg-cardbg border border-slate-700 text-xs font-medium text-slate-300 rounded-full">
+                                Tailwind CSS
+                            </span>
+                            <span class="px-3 py-1 bg-cardbg border border-slate-700 text-xs font-medium text-slate-300 rounded-full">
+                                JavaScript
+                            </span>
+                            <span class="px-3 py-1 bg-cardbg border border-slate-700 text-xs font-medium text-slate-300 rounded-full">
+                                Booking System
+                            </span>
+                        </div>
+                        <!-- Buttons -->
+                        <div class="flex gap-4">
+                            <a href="#"
+                            class="text-sm font-medium text-white hover:text-emerald-400 transition-colors flex items-center gap-2">
+                                <i class="fa-solid fa-paint-roller"></i>
+                                Book Service
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- project 5 -->
+                <div class="bg-darkbg rounded-3xl overflow-hidden shadow-lg border border-slate-700 hover:border-emerald-500/50 transition-all duration-300 group flex flex-col lg:col-span-1 md:col-span-2 lg:col-auto md:w-1/2 md:mx-auto lg:w-full">
+                    <div class="relative overflow-hidden h-52">
+                        <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?q=80&w=600&auto=format&fit=crop" alt="Blog Website" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-darkbg to-transparent opacity-80"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <span class="bg-emerald-500/20 text-emerald-400 text-xs font-bold px-3 py-1 rounded-full border border-emerald-500/30">Web</span>
+                        </div>
+                    </div>
+                    <div class="p-8 flex flex-col flex-grow">
+                        <h3 class="text-2xl font-bold text-white mb-3">TeleGhostHunter Blog Website</h3>
+                        <p class="text-slate-400 text-sm mb-6 flex-grow">A high-performance blog and community hub for TeleGhostHunter. Features lore updates, guides and a custom PHP for seamless content management.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-cardbg border border-slate-700 text-xs font-medium text-slate-300 rounded-full">PHP</span>
+                            <span class="px-3 py-1 bg-cardbg border border-slate-700 text-xs font-medium text-slate-300 rounded-full">HTML</span>
+                            <span class="px-3 py-1 bg-cardbg border border-slate-700 text-xs font-medium text-slate-300 rounded-full">Tailwind CSS</span>
+                            <span class="px-3 py-1 bg-cardbg border border-slate-700 text-xs font-medium text-slate-300 rounded-full">JavaScript</span>
+                        </div>
+                        <div class="flex gap-4">
+                            <a href="https://www.teleghosthunter.com" class="text-sm font-medium text-white hover:text-emerald-400 transition-colors flex items-center gap-2"><i class="fa-solid fa-globe"></i> Visit Site</a>
+                            <!-- <a href="#" class="text-sm font-medium text-slate-400 hover:text-white transition-colors flex items-center gap-2"><i class="fa-brands fa-github"></i> Source</a> -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- project 6 -->
+                <div class="bg-darkbg rounded-3xl overflow-hidden shadow-lg border border-slate-700 hover:border-purple-500/50 transition-all duration-300 group flex flex-col">
+                    <div class="relative overflow-hidden h-52">
+                        <img src="https://images.unsplash.com/photo-1614728263952-84ea256f9679?q=80&w=600&auto=format&fit=crop" alt="TeleGhostHunter App" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-darkbg to-transparent opacity-80"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <span class="bg-purple-500/20 text-purple-400 text-xs font-bold px-3 py-1 rounded-full border border-purple-500/30">Mobile Game</span>
+                        </div>
+                    </div>
+                    <div class="p-8 flex flex-col flex-grow">
+                        <h3 class="text-2xl font-bold text-white mb-3">TeleGhostHunter</h3>
+                        <p class="text-slate-400 text-sm mb-6 flex-grow">An atmospheric augmented reality (AR) ghost hunting experience. Track paranormal entities using real-time sensors and capture them in a stylized digital environment.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-cardbg border border-slate-700 text-xs font-medium text-slate-300 rounded-full">Kotlin</span>
+                            <span class="px-3 py-1 bg-cardbg border border-slate-700 text-xs font-medium text-slate-300 rounded-full">HTML</span>
+                            <span class="px-3 py-1 bg-cardbg border border-slate-700 text-xs font-medium text-slate-300 rounded-full">JavaScript</span>
+                        </div>
+                        <div class="flex gap-4">
+                            <a href="#" class="text-sm font-medium text-white hover:text-purple-400 transition-colors flex items-center gap-2"><i class="fa-brands fa-google-play"></i> Play Store</a>
+                            <a href="#" class="text-sm font-medium text-slate-400 hover:text-white transition-colors flex items-center gap-2"><i class="fa-brands fa-github"></i> Source</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- project 7 -->
+                <div class="bg-darkbg rounded-3xl overflow-hidden shadow-lg border border-slate-700 hover:border-emerald-500/50 transition-all duration-300 group flex flex-col lg:col-span-1 md:col-span-2 lg:col-auto md:w-1/2 md:mx-auto lg:w-full">
+                    <!-- Gallery Preview -->
+                    <div class="relative overflow-hidden h-52">
+                        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=600&auto=format&fit=crop" 
+                            alt="Image Gallery Website" 
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+
+                        <div class="absolute inset-0 bg-gradient-to-t from-darkbg to-transparent opacity-80"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <span class="bg-emerald-500/20 text-emerald-400 text-xs font-bold px-3 py-1 rounded-full border border-emerald-500/30">
+                                Web
+                            </span>
+                        </div>
+                    </div>
+                    <!-- Content -->
+                    <div class="p-8 flex flex-col flex-grow">
+                        <h3 class="text-2xl font-bold text-white mb-3">
+                            PixelChilli Image Gallery
+                        </h3>
+                        <p class="text-slate-400 text-sm mb-6 flex-grow">
+                            A modern responsive image gallery platform for showcasing high-quality photography, digital artwork, and creative portfolios. Features category filtering, fullscreen previews, smooth animations, and optimized image loading.
+                        </p>
+                        <!-- Technologies -->
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-cardbg border border-slate-700 text-xs font-medium text-slate-300 rounded-full">
+                                HTML
+                            </span>
+                            <span class="px-3 py-1 bg-cardbg border border-slate-700 text-xs font-medium text-slate-300 rounded-full">
+                                Tailwind CSS
+                            </span>
+                            <span class="px-3 py-1 bg-cardbg border border-slate-700 text-xs font-medium text-slate-300 rounded-full">
+                                JavaScript
+                            </span>
+                            <span class="px-3 py-1 bg-cardbg border border-slate-700 text-xs font-medium text-slate-300 rounded-full">
+                                PHP
+                            </span>
+                        </div>
+                        <!-- Buttons -->
+                        <div class="flex gap-4">
+                            <a href="#"
+                            class="text-sm font-medium text-white hover:text-emerald-400 transition-colors flex items-center gap-2">
+                                <i class="fa-solid fa-images"></i>
+                                View Gallery
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            
+            <!-- <div class="mt-16 text-center">
+                <a href="https://github.com/" target="_blank" class="inline-block px-6 py-3 rounded-full border border-slate-600 hover:border-slate-400 hover:bg-slate-800 text-white font-semibold transition-all">
+                    View More on GitHub <i class="fa-brands fa-github ml-2"></i>
+                </a>
+            </div> -->
+
+            
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-darkbg pt-16 pb-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold text-white mb-6">Ready to start a project?</h2>
+            <p class="text-slate-400 mb-8 max-w-xl mx-auto">Let's work together to build something great. Feel free to reach out for collaborations or just a friendly hello.</p>
+            
+           
+            <!-- Inline WhatsApp Button -->
+            <div class="mb-4">
+                <a href="https://wa.me/923274962210" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 bg-[#25D366] text-white px-5 py-2.5 rounded-full font-medium hover:bg-[#20b858] hover:-translate-y-1 transition-all duration-300 shadow-md">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <!-- (Paste the same SVG path from Option 1 here) -->
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                    </svg>
+                    Chat on WhatsApp
+                </a>
+            </div>
+             <a href="mailto:aqib93007@gmail.com" class="inline-block px-8 py-4 rounded-full bg-gradient-to-r from-primary to-secondary text-white font-bold text-lg hover:shadow-[0_0_20px_rgba(59,130,246,0.5)] transition-all hover:-translate-y-1">
+                Say Hello <i class="fa-regular fa-envelope ml-2"></i>
+            </a>
+
+            <div class="flex justify-center gap-6 mt-16 mb-8">
+                <a href="https://github.com/Developer-Aqib" class="w-12 h-12 rounded-full bg-cardbg border border-slate-700 flex items-center justify-center text-slate-300 hover:text-primary hover:border-primary transition-colors hover:-translate-y-1">
+                    <i class="fa-brands fa-github text-xl"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/muhammad-aqib-36434029a/" class="w-12 h-12 rounded-full bg-cardbg border border-slate-700 flex items-center justify-center text-slate-300 hover:text-[#0077b5] hover:border-[#0077b5] transition-colors hover:-translate-y-1">
+                    <i class="fa-brands fa-linkedin-in text-xl"></i>
+                </a>
+                <!-- <a href="#" class="w-12 h-12 rounded-full bg-cardbg border border-slate-700 flex items-center justify-center text-slate-300 hover:text-[#1DA1F2] hover:border-[#1DA1F2] transition-colors hover:-translate-y-1">
+                    <i class="fa-brands fa-twitter text-xl"></i>
+                </a> -->
+                <a href="https://www.youtube.com/@AqibDevWebApp" class="w-12 h-12 rounded-full bg-cardbg border border-slate-700 flex items-center justify-center text-slate-300 hover:text-[#FF0000] hover:border-[#FF0000] transition-colors hover:-translate-y-1">
+                    <i class="fa-brands fa-youtube text-xl"></i>
+                </a>
+            </div>
+            
+
+            <p class="text-slate-500 text-sm">
+                &copy; <span id="year"></span> Portfolio. All rights reserved. Built with ❤️ and Tailwind CSS.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile menu toggle logic
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
